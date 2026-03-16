@@ -1,0 +1,13 @@
+name: json-feature-visualization
+
+common_input_file_path:
+  PLUGIN_INPUT_FILE_PATH:
+    default: ""
+    required: true
+
+outputs:
+  OUT_PUT_PATH:
+    type: string
+
+runs:
+  using: python3 script/main.py
