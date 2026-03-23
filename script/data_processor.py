@@ -12,7 +12,7 @@ data_processor.py
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Generator, List, Dict, Any, Tuple
+from typing import Any, Dict, Generator, List, Tuple
 
 import numpy as np
 from sklearn.decomposition import PCA
@@ -50,6 +50,34 @@ def build_feature_matrix(
             raw[name].append(scalar)
 
     return {name: np.array(vals, dtype=np.float64) for name, vals in raw.items()}
+
+
+def compute_feature_statistics(
+    feature_matrix: Dict[str, np.ndarray],
+) -> Dict[str, Dict[str, Any]]:
+    """
+    计算各特征的统计信息，结果可直接序列化为 feature_statistics JSON 字段。
+
+    Args:
+        feature_matrix: build_feature_matrix() 的返回值
+
+    Returns:
+        {feature_name: {count, mean, std, min, max, p25, p50, p75}}
+    """
+    result: Dict[str, Dict[str, Any]] = {}
+    for name, arr in feature_matrix.items():
+        p25, p50, p75 = np.percentile(arr, [25, 50, 75])
+        result[name] = {
+            "count": int(len(arr)),
+            "mean":  round(float(np.mean(arr)), 6),
+            "std":   round(float(np.std(arr)),  6),
+            "min":   round(float(np.min(arr)),  6),
+            "max":   round(float(np.max(arr)),  6),
+            "p25":   round(float(p25), 6),
+            "p50":   round(float(p50), 6),
+            "p75":   round(float(p75), 6),
+        }
+    return result
 
 
 def compute_pca(

@@ -2,3 +2,4 @@ ijson>=3.2
 numpy>=1.21
 matplotlib>=3.5
 scikit-learn>=1.0
+pymysql>=1.0

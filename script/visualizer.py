@@ -26,6 +26,11 @@ import matplotlib.pyplot as plt
 #  内部工具
 # --------------------------------------------------------------------------- #
 
+def _safe_name(name: str) -> str:
+    """将特征名转为文件名安全格式（替换路径分隔符和空格为下划线）。"""
+    return name.replace("/", "_").replace(" ", "_")
+
+
 def _calc_bins(data: np.ndarray) -> int:
     """
     使用 Sturges 公式计算柱状图分段数，并限制在 [10, 50] 区间内，
@@ -76,8 +81,7 @@ def plot_histogram(data: np.ndarray, feature_name: str, output_dir: str) -> str:
     ax.set_ylabel("Count", fontsize=11)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
 
-    safe_name = feature_name.replace("/", "_").replace(" ", "_")
-    path = os.path.join(output_dir, f"histogram_{safe_name}.png")
+    path = os.path.join(output_dir, f"histogram_{_safe_name(feature_name)}.png")
     return _save(fig, path)
 
 
@@ -107,9 +111,7 @@ def plot_scatter(
     ax.set_ylabel(y_name, fontsize=11)
     ax.grid(linestyle="--", alpha=0.3)
 
-    sx = x_name.replace("/", "_").replace(" ", "_")
-    sy = y_name.replace("/", "_").replace(" ", "_")
-    path = os.path.join(output_dir, f"scatter_{sx}_vs_{sy}.png")
+    path = os.path.join(output_dir, f"scatter_{_safe_name(x_name)}_vs_{_safe_name(y_name)}.png")
     return _save(fig, path)
 
 
@@ -136,9 +138,7 @@ def plot_heatmap(
     ax.set_xlabel(x_name, fontsize=11)
     ax.set_ylabel(y_name, fontsize=11)
 
-    sx = x_name.replace("/", "_").replace(" ", "_")
-    sy = y_name.replace("/", "_").replace(" ", "_")
-    path = os.path.join(output_dir, f"heatmap_{sx}_vs_{sy}.png")
+    path = os.path.join(output_dir, f"heatmap_{_safe_name(x_name)}_vs_{_safe_name(y_name)}.png")
     return _save(fig, path)
 
 
